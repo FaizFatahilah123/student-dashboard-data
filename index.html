@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Data Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Student Data Dashboard</h2>
+        
+        <input type="text" id="searchInput" placeholder="Cari berdasarkan nama siswa...">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                    <th>Nilai (Score)</th>
+                </tr>
+            </thead>
+            <tbody id="studentTableBody">
+                </tbody>
+        </table>
+
+        <div class="summary">
+            <strong>Rata-rata Nilai: </strong> <span id="averageScore">0</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
