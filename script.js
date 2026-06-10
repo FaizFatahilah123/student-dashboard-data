@@ -1,4 +1,6 @@
-// 1. Sediakan data dummy (Array of Objects, minimal 10 data)
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+// 2. Terapkan typing pada mock data
 const students = [
     { name: "Andi Saputra", class: "10A", score: 85 },
     { name: "Budi Santoso", class: "10B", score: 78 },
@@ -11,15 +13,12 @@ const students = [
     { name: "Indra Wijaya", class: "10A", score: 90 },
     { name: "Joko Anwar", class: "11A", score: 76 }
 ];
-
-// Menangkap elemen HTML
+// 3. Terapkan typing pada elemen DOM (Gunakan 'as' assertion agar tidak null)
 const tableBody = document.getElementById("studentTableBody");
 const searchInput = document.getElementById("searchInput");
 const averageScoreDisplay = document.getElementById("averageScore");
-
-// Fungsi untuk me-render data ke dalam tabel dan menghitung rata-rata
+// 4. Typing pada parameter dan return function
 function renderTable(data) {
-    // 2. Gunakan .map() untuk merender data siswa ke format baris tabel (<tr>)
     const tableRows = data.map((student, index) => {
         return `
             <tr>
@@ -29,47 +28,30 @@ function renderTable(data) {
                 <td>${student.score}</td>
             </tr>
         `;
-    }).join(''); // .join('') digunakan untuk menggabungkan array menjadi satu string HTML
-
-    // Masukkan hasil mapping ke dalam tbody
+    }).join('');
     tableBody.innerHTML = tableRows;
-
-    // Panggil fungsi untuk memperbarui rata-rata nilai
     updateAverage(data);
 }
-
-// Fungsi untuk menghitung dan menampilkan rata-rata nilai
 function updateAverage(data) {
-    // Jika data kosong (tidak ada hasil pencarian), set rata-rata ke 0
     if (data.length === 0) {
         averageScoreDisplay.textContent = "0.00";
         return;
     }
-
-    // 3. Gunakan .reduce() untuk menghitung total nilai siswa yang sedang tampil
-    const totalScore = data.reduce((accumulator, student) => {
-        return accumulator + student.score;
+    const totalScore = data.reduce((acc, curr) => {
+        return acc + curr.score;
     }, 0);
-
-    // Hitung rata-rata
     const average = totalScore / data.length;
-
-    // Tampilkan dengan format 2 angka di belakang koma
     averageScoreDisplay.textContent = average.toFixed(2);
 }
-
-// 4. Implementasikan event listener pada input pencarian menggunakan .filter()
-searchInput.addEventListener("input", function(event) {
-    const keyword = event.target.value.toLowerCase();
-
-    // Filter data siswa berdasarkan nama yang mengandung kata kunci
-    const filteredStudents = students.filter(student => {
+// 5. Event Listener dengan typing
+searchInput.addEventListener("input", (event) => {
+    const target = event.target;
+    const keyword = target.value.toLowerCase();
+    const filteredStudents = students.filter((student) => {
         return student.name.toLowerCase().includes(keyword);
     });
-
-    // Render ulang tabel dengan data yang sudah difilter
     renderTable(filteredStudents);
 });
-
-// Render tabel saat halaman pertama kali dimuat menggunakan seluruh data dummy
+// Jalankan awal
 renderTable(students);
+//# sourceMappingURL=script.js.map
